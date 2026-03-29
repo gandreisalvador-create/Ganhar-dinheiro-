@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ganhe Dinheiro</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #111; color: #fff; }
+    button { padding: 10px; margin: 10px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<h1>💰 Ganhe & Recompensas</h1>
+<p>Saldo: R$ <span id="saldo">0.00</span></p>
+
+<button onclick="assistirAnuncio()">Assistir Anúncio</button>
+<button onclick="sacar()">Sacar</button>
+
+<script>
+let saldo = 0;
+
+function assistirAnuncio() {
+  alert("anúncio...");
+  saldo += 0.05;
+  atualizarSaldo();
+}
+
+function sacar() {
+  if(saldo >= 5){
+    alert("Saque solicitado!");
+    saldo = 0;
+    atualizarSaldo();
+  } else {
+    alert("Saldo mínimo: R$5");
+  }
+}
+
+function atualizarSaldo() {
+  document.getElementById("saldo").innerText = saldo.toFixed(2);
+}
+</script>
+
+</body>
+</html>
